@@ -14,6 +14,7 @@ Dashboard, focus timer, tasks, plan upload and a local AI assistant (in progress
 - Save, load and clear a plan (try it with `plan.example.json`)
 - Streak and heatmap maths, with tests (`uv run pytest`)
 - GitHub runs ruff and the tests on every push
+- Dashboard data: journey day, heatmap, streaks, weekly stats and git commits
 
 ## Run it
 
