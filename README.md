@@ -15,6 +15,7 @@ Dashboard, focus timer, tasks, plan upload and a local AI assistant (in progress
 - Streak and heatmap maths, with tests (`uv run pytest`)
 - GitHub runs ruff and the tests on every push
 - Dashboard data: journey day, heatmap, streaks, weekly stats and git commits
+- Dark dashboard at http://127.0.0.1:8000 (cards show data; buttons come next)
 
 ## Run it
 
