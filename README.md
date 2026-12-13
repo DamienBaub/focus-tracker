@@ -9,6 +9,9 @@ Dashboard, focus timer, tasks, plan upload and a local AI assistant (in progress
 - API docs at `/docs`
 - Settings live in `.env` (not in git)
 - Data is stored outside the repo
+- Database tables for plan, stages, milestones, focus sessions, tasks and wellbeing
+- Plan format with checks (e.g. a stage can't end before it starts)
+- Save, load and clear a plan (try it with `plan.example.json`)
 
 ## Run it
 
@@ -24,3 +27,4 @@ Open http://127.0.0.1:8000/health
 
 - **12 Dec 2026**: set up Fedora tools (uv, git, gh, VS Code)
 - **13 Dec 2026**: project skeleton, settings, `/health` endpoint
+- **13 Dec 2026**: project skeleton, settings, `/health` endpoint, database and plan format
