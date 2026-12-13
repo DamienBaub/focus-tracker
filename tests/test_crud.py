@@ -1,6 +1,7 @@
 from sqlmodel import select
 
 from app.models import FocusSession, Task
+from app.services import assistant
 
 
 def test_add_edit_toggle_delete_task(client, session):
@@ -34,3 +35,14 @@ def test_log_and_undo_focus_session(client, session):
 
 def test_rejects_bad_focus_minutes(client):
     assert client.post("/focus", data={"minutes": 0}).status_code == 422
+
+
+def test_chat_streams_model_output(client, with_plan, monkeypatch):
+    async def fake_reply(message, context):
+        assert "Test plan" in context
+        yield "Hello "
+        yield "Damien"
+
+    monkeypatch.setattr(assistant, "stream_reply", fake_reply)
+    response = client.post("/assistant/chat", json={"message": "hi"})
+    assert response.text == "Hello Damien"
