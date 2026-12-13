@@ -12,6 +12,8 @@ Dashboard, focus timer, tasks, plan upload and a local AI assistant (in progress
 - Database tables for plan, stages, milestones, focus sessions, tasks and wellbeing
 - Plan format with checks (e.g. a stage can't end before it starts)
 - Save, load and clear a plan (try it with `plan.example.json`)
+- Streak and heatmap maths, with tests (`uv run pytest`)
+- GitHub runs ruff and the tests on every push
 
 ## Run it
 
