@@ -1,0 +1,18 @@
+{
+  "title": "Example plan",
+  "goal": "One or two sentences about what this plan is for.",
+  "stages": [
+    {
+      "title": "Stage one",
+      "start_date": "2027-01-01",
+      "end_date": "2027-01-31",
+      "milestones": ["First deliverable", "Second deliverable"]
+    },
+    {
+      "title": "Stage two",
+      "start_date": "2027-02-01",
+      "end_date": "2027-03-31",
+      "milestones": [{"title": "A milestone already done", "done": true}]
+    }
+  ]
+}
