@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
 from app.db import init_db
-from app.routers import pages, tasks, wellbeing
+from app.routers import focus, pages, tasks, wellbeing
 
 
 @asynccontextmanager
@@ -16,7 +16,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="AI Engineer Focus Tracker", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=Path(__file__).parent / "static"), name="static")
-for router in (pages, tasks, wellbeing):
+for router in (focus, pages, tasks, wellbeing):
     app.include_router(router.router)
 
 

@@ -1,6 +1,6 @@
 from sqlmodel import select
 
-from app.models import Task
+from app.models import FocusSession, Task
 
 
 def test_add_edit_toggle_delete_task(client, session):
@@ -21,3 +21,16 @@ def test_add_edit_toggle_delete_task(client, session):
 def test_wellbeing_set_and_clear(client):
     assert "4 / 5" in client.post("/wellbeing/mood", data={"value": 4}).text
     assert "- / 5" in client.post("/wellbeing/mood", data={"value": 4}).text  # same value clears
+
+
+def test_log_and_undo_focus_session(client, session):
+    assert client.post("/focus", data={"minutes": 25}).status_code == 204
+    assert session.exec(select(FocusSession)).one().minutes == 25
+    assert "1 / 4 sessions" in client.get("/partials/focus_today").text
+
+    assert client.delete("/focus/last").status_code == 204
+    assert session.exec(select(FocusSession)).first() is None
+
+
+def test_rejects_bad_focus_minutes(client):
+    assert client.post("/focus", data={"minutes": 0}).status_code == 422
