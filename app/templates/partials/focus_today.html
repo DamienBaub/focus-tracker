@@ -1,0 +1,8 @@
+<div class="focus-today">
+  <span>Today</span>
+  <strong>{{ today_sessions }} / {{ settings.daily_sessions_goal }} sessions</strong>
+  <div class="bar"><div style="width: {{ [100, (100 * today_sessions / settings.daily_sessions_goal) | round | int] | min }}%"></div></div>
+  {% if today_sessions %}
+  <button class="icon" hx-delete="/focus/last" hx-swap="none">Undo last</button>
+  {% endif %}
+</div>

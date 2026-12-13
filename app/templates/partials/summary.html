@@ -1,0 +1,16 @@
+<h2>Today's Summary</h2>
+<div class="summary">
+  <ul class="checklist readonly">
+    <li class="{{ 'done' if today_sessions }}">{{ today_sessions }} focus sessions ({{ today_minutes }} min)</li>
+    {% for task in tasks if task.done %}
+    <li class="done">{{ task.title }}</li>
+    {% endfor %}
+    <li class="{{ 'done' if wellbeing.mood and wellbeing.energy }}">Mood and energy logged</li>
+    {% if commits_today is not none %}
+    <li class="{{ 'done' if commits_today }}">Push changes to Git ({{ commits_today }} commits)</li>
+    {% endif %}
+  </ul>
+  <div class="ring" style="--p: {{ daily_goal_pct }}">
+    <div class="ring-inner"><strong>{{ daily_goal_pct }}%</strong><span>Daily goal</span></div>
+  </div>
+</div>

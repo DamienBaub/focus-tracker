@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}AI Engineer Focus Tracker{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='css/app.css') }}">
+  <script src="{{ url_for('static', path='js/htmx.min.js') }}" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">AI Engineer<br>Focus Tracker</div>
+    <nav>
+      <a href="/" class="{{ 'active' if request.url.path == '/' }}">Dashboard</a>
+      <a href="/#focus">Focus Timer</a>
+      <a href="/#learning">Learning Today</a>
+      <a href="/plan" class="{{ 'active' if request.url.path == '/plan' }}">Plan</a>
+      <a href="/#wellbeing">Wellbeing</a>
+      <a href="/#assistant">AI Assistant</a>
+    </nav>
+    <div class="ai-badge" hx-get="/assistant/status" hx-trigger="load, every 30s">Local AI ...</div>
+    <div class="version">v0.1.0</div>
+  </aside>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

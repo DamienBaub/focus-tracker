@@ -1,0 +1,18 @@
+<div class="card-head">
+  <h2>{{ plan.title if plan else "Roadmap" }}</h2>
+  <a class="btn small" href="/plan">Edit plan</a>
+</div>
+<ol class="phases">
+  {% for phase in phases %}
+  <li class="{{ 'complete' if phase.progress == 100 else ('current' if phase.start_date <= today <= phase.end_date) }}">
+    <div class="phase-title">
+      <span>{{ loop.index }}. {{ phase.title }}</span>
+      <span>{{ phase.progress }}%</span>
+    </div>
+    <small>{{ phase.start_date.strftime('%d %b') }} to {{ phase.end_date.strftime('%d %b %Y') }}</small>
+    <div class="bar"><div style="width: {{ phase.progress }}%"></div></div>
+  </li>
+  {% else %}
+  <li class="muted">No stages yet. <a href="/plan">Upload a plan or add stages</a>.</li>
+  {% endfor %}
+</ol>

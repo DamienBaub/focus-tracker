@@ -1,0 +1,25 @@
+<div id="tasks">
+  <h2>Learning Today</h2>
+  <ul class="checklist">
+    {% for task in tasks %}
+    <li>
+      <input type="checkbox" {{ 'checked' if task.done }}
+             hx-post="/tasks/{{ task.id }}/toggle" hx-target="#tasks" hx-swap="outerHTML">
+      <form class="inline-edit" hx-post="/tasks/{{ task.id }}" hx-trigger="change"
+            hx-target="#tasks" hx-swap="outerHTML">
+        <input name="title" value="{{ task.title }}" class="{{ 'done' if task.done }}" required>
+        <input name="est_minutes" type="number" value="{{ task.est_minutes }}" min="5" max="240" step="5" aria-label="Minutes">
+      </form>
+      <button class="icon" hx-delete="/tasks/{{ task.id }}" hx-target="#tasks" hx-swap="outerHTML" title="Delete">x</button>
+    </li>
+    {% else %}
+    <li class="muted">No tasks yet. Add your first one below.</li>
+    {% endfor %}
+  </ul>
+  <form class="add-task" hx-post="/tasks" hx-target="#tasks" hx-swap="outerHTML">
+    <input name="title" placeholder="Add a task..." required>
+    <input name="est_minutes" type="number" value="30" min="5" max="240" step="5" aria-label="Minutes">
+    <button class="btn small" type="submit">Add</button>
+  </form>
+  <p class="muted">Est. time: {{ task_minutes // 60 }} h {{ task_minutes % 60 }} min</p>
+</div>

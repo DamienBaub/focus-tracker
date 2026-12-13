@@ -1,0 +1,7 @@
+<h2>Your Stats <small>(This Week)</small></h2>
+<div class="stats">
+  <div><span>Focus time</span><strong>{{ week_stats.focus_minutes }} min</strong></div>
+  <div><span>Sessions</span><strong>{{ week_stats.sessions }}</strong></div>
+  <div><span>Tasks done</span><strong>{{ week_stats.tasks_done }}</strong></div>
+  <div><span>Commits</span><strong>{{ week_stats.commits if week_stats.commits is not none else "-" }}</strong></div>
+</div>

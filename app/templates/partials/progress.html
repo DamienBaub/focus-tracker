@@ -1,0 +1,31 @@
+<h2>Your Progress</h2>
+<div class="progress-body">
+  <div class="heatmap">
+    {% for row in heatmap %}
+    <div class="heat-row">
+      <span class="heat-label">{{ row.label }}</span>
+      {% for cell in row.cells %}
+        {% if cell is none %}
+        <span class="cell blank"></span>
+        {% else %}
+        <span class="cell l{{ cell.level }}{{ ' future' if cell.future }}{{ ' outside' if cell.outside }}"
+              title="{{ cell.date.strftime('%a %d %b') }}: {{ cell.minutes }} min"></span>
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+  <div class="streaks">
+    <div><span>Current streak</span><strong class="accent">{{ streak }} day{{ '' if streak == 1 else 's' }}</strong></div>
+    <div><span>Longest streak</span><strong>{{ longest_streak }} day{{ '' if longest_streak == 1 else 's' }}</strong></div>
+  </div>
+</div>
+<div class="progress-footer">
+  <div class="ring" style="--p: {{ overall }}"><div class="ring-inner"><strong>{{ overall }}%</strong></div></div>
+  {% if journey %}
+  <div><strong>{{ journey.day }} / {{ journey.total }} days</strong><span>Remaining: {{ journey.remaining }} days</span></div>
+  <div><strong>Target</strong><span>{{ journey.end.strftime('%d %b %Y') }}</span></div>
+  {% else %}
+  <div><strong>No plan yet</strong><span><a href="/plan">Add one</a> to see your timeline</span></div>
+  {% endif %}
+</div>
