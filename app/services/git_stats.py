@@ -20,7 +20,7 @@ def commits_since(since: date, repos: list[Path]) -> int:
                     "rev-list",
                     "--count",
                     "--all",
-                    f"--since={since.isoformat()}",
+                    f"--since={since.isoformat()} 00:00",
                 ],
                 capture_output=True,
                 text=True,
