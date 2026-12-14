@@ -21,21 +21,43 @@ Dashboard, focus timer, tasks, plan upload and a local AI assistant.
 ```bash
 uv sync
 cp .env.example .env
-uv run uvicorn app.main:app --reload
+uv run uvicorn app.main:app --reload --port 8001
 ```
 
-Open http://127.0.0.1:8000
+Open http://127.0.0.1:8001
 
-## Start automatically
+- Port 8001 is for development, so it doesn't clash with the auto-start service on 8000
+- API docs: http://127.0.0.1:8001/docs, health check: `/health`
+- Sample plan to try the Plan page: `plan.example.json`
 
-Runs as a systemd user service (`~/.config/systemd/user/focus-tracker.service`).
+## Start automatically (optional)
+
+Create `~/.config/systemd/user/focus-tracker.service`. Change the paths if your project or `uv` live somewhere else (`which uv`):
+
+```ini
+[Unit]
+Description=AI Engineer Focus Tracker
+
+[Service]
+WorkingDirectory=%h/Projects/focus-tracker
+ExecStart=%h/.local/bin/uv run uvicorn app.main:app --host 127.0.0.1 --port 8000
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
+```
+
+Then:
 
 ```bash
-systemctl --user enable --now focus-tracker   # turn on
+systemctl --user daemon-reload
+systemctl --user enable --now focus-tracker   # turn on, starts on login
 systemctl --user restart focus-tracker        # after code changes
 systemctl --user stop focus-tracker           # stop
 journalctl --user -u focus-tracker -f         # see logs
 ```
+
+Open http://127.0.0.1:8000
 
 ## Build log
 
