@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Focus Timer · Focus Tracker{% endblock %}
+{% block content %}
+<header class="hero">
+  <h1>Focus Timer</h1>
+  <p>One block at a time. Finished focus blocks are saved automatically.</p>
+</header>
+
+<div class="grid">
+  <section class="card span-8" id="focus">
+    <h2>Focus Timer</h2>
+    <div class="timer">
+      <div class="ring big" id="timer-ring" style="--p: 100">
+        <div class="ring-inner">
+          <strong id="timer-display">25:00</strong>
+          <span id="timer-mode">Focus</span>
+        </div>
+      </div>
+      <div class="timer-side">
+        <label>Cycle
+          <select id="timer-cycle">
+            <option value="25/5">25 / 5</option>
+            <option value="50/10">50 / 10</option>
+          </select>
+        </label>
+        <div hx-get="/partials/focus_today" hx-trigger="data-changed from:body">
+          {% include "partials/focus_today.html" %}
+        </div>
+      </div>
+    </div>
+    <button class="btn primary" id="timer-button">Start Focus Session</button>
+  </section>
+
+  <section class="card span-4 side" hx-get="/partials/summary" hx-trigger="data-changed from:body">
+    {% include "partials/summary.html" %}
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', path='js/timer.js') }}" defer></script>
+{% endblock %}

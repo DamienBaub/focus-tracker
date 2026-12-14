@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Wellbeing · Focus Tracker{% endblock %}
+{% block content %}
+<header class="hero">
+  <h1>Wellbeing</h1>
+  <p>A quick check-in. Click a value again to clear it.</p>
+</header>
+
+<div class="grid">
+  <section class="card span-8" id="wellbeing">
+    {% include "partials/wellbeing.html" %}
+  </section>
+
+  <section class="card span-4 side" hx-get="/partials/week" hx-trigger="data-changed from:body">
+    {% include "partials/week.html" %}
+  </section>
+</div>
+{% endblock %}

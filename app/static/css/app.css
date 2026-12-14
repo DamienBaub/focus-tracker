@@ -161,3 +161,8 @@ textarea.code { font-family: ui-monospace, monospace; font-size: .8rem; }
 .htmx-indicator { display: none; }
 .htmx-request .htmx-indicator, .htmx-request.htmx-indicator { display: inline; }
 hr { border: none; border-top: 1px solid var(--panel-border); margin: 16px 0; }
+
+/* ---- One page per feature ---- */
+.side { grid-column: span 4; }
+.chat-page .chat-log { max-height: 55vh; min-height: 300px; }
+@media (max-width: 1300px) { .span-8, .side { grid-column: span 12; } }

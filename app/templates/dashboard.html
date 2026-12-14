@@ -18,54 +18,6 @@
     {% include "partials/roadmap_card.html" %}
   </section>
 
-  <section class="card span-3" id="focus">
-    <h2>Focus Timer</h2>
-    <div class="timer">
-      <div class="ring big" id="timer-ring" style="--p: 100">
-        <div class="ring-inner">
-          <strong id="timer-display">25:00</strong>
-          <span id="timer-mode">Focus</span>
-        </div>
-      </div>
-      <div class="timer-side">
-        <label>Cycle
-          <select id="timer-cycle">
-            <option value="25/5">25 / 5</option>
-            <option value="50/10">50 / 10</option>
-          </select>
-        </label>
-        <div hx-get="/partials/focus_today" hx-trigger="data-changed from:body">
-          {% include "partials/focus_today.html" %}
-        </div>
-      </div>
-    </div>
-    <button class="btn primary" id="timer-button">Start Focus Session</button>
-  </section>
-
-  <section class="card span-3" id="learning">
-    {% include "partials/tasks.html" %}
-  </section>
-
-  <section class="card span-3" id="wellbeing">
-    {% include "partials/wellbeing.html" %}
-  </section>
-
-  <section class="card span-3" id="assistant">
-    <h2>AI Assistant <small>(Local)</small></h2>
-    <div class="chat-log" id="chat-log">
-      <div class="bubble bot">How can I help with your AI engineering journey today?</div>
-    </div>
-    <div class="quick">
-      <button type="button" data-prompt="Explain a concept from my current roadmap stage, simply, with a tiny Python example.">Explain a concept</button>
-      <button type="button" data-prompt="Given my progress and tasks today, what should I do in my next 25-minute session?">Suggest next steps</button>
-      <button type="button" data-prompt="Review my roadmap progress. Am I on track? What should I cut or focus on?">Review my plan</button>
-    </div>
-    <form id="chat-form" class="chat-form">
-      <input name="message" placeholder="Ask anything..." autocomplete="off" required>
-      <button class="btn primary" type="submit">Send</button>
-    </form>
-  </section>
-
   <section class="card span-4" hx-get="/partials/week" hx-trigger="data-changed from:body">
     {% include "partials/week.html" %}
   </section>
@@ -80,7 +32,3 @@
 </div>
 {% endblock %}
 
-{% block scripts %}
-<script src="{{ url_for('static', path='js/timer.js') }}" defer></script>
-<script src="{{ url_for('static', path='js/chat.js') }}" defer></script>
-{% endblock %}

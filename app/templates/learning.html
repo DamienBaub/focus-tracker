@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Learning Today · Focus Tracker{% endblock %}
+{% block content %}
+<header class="hero">
+  <h1>Learning Today</h1>
+  <p>What you plan to study today. Tick, rename or delete as you go.</p>
+</header>
+
+<div class="grid">
+  <section class="card span-8" id="learning">
+    {% include "partials/tasks.html" %}
+  </section>
+
+  <section class="card span-4 side" hx-get="/partials/summary" hx-trigger="data-changed from:body">
+    {% include "partials/summary.html" %}
+  </section>
+</div>
+{% endblock %}

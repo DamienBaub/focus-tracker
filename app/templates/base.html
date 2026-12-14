@@ -11,12 +11,13 @@
   <aside class="sidebar">
     <div class="brand">AI Engineer<br>Focus Tracker</div>
     <nav>
-      <a href="/" class="{{ 'active' if request.url.path == '/' }}">Dashboard</a>
-      <a href="/#focus">Focus Timer</a>
-      <a href="/#learning">Learning Today</a>
-      <a href="/plan" class="{{ 'active' if request.url.path == '/plan' }}">Plan</a>
-      <a href="/#wellbeing">Wellbeing</a>
-      <a href="/#assistant">AI Assistant</a>
+      {% set path = request.url.path %}
+      <a href="/" class="{{ 'active' if path == '/' }}">Dashboard</a>
+      <a href="/focus" class="{{ 'active' if path == '/focus' }}">Focus Timer</a>
+      <a href="/learning" class="{{ 'active' if path == '/learning' }}">Learning Today</a>
+      <a href="/plan" class="{{ 'active' if path == '/plan' }}">Plan</a>
+      <a href="/wellbeing" class="{{ 'active' if path == '/wellbeing' }}">Wellbeing</a>
+      <a href="/assistant" class="{{ 'active' if path == '/assistant' }}">AI Assistant</a>
     </nav>
     <div class="ai-badge" hx-get="/assistant/status" hx-trigger="load, every 30s">Local AI ...</div>
     <div class="version">v0.1.0</div>
