@@ -15,6 +15,8 @@ from app.templating import templates
 
 router = APIRouter(prefix="/plan")
 
+MAX_UPLOAD_BYTES = 2_000_000  # 2 MB is plenty for a plan
+
 
 def render_editor(request: Request, session: Session):
     response = templates.TemplateResponse(
@@ -41,7 +43,9 @@ def plan_page(request: Request, session: Session = Depends(get_session)):
 @router.post("/preview")
 async def preview(request: Request, file: UploadFile):
     """Read an uploaded file into plan JSON for you to check. Nothing is saved yet."""
-    data = await file.read()
+    data = await file.read(MAX_UPLOAD_BYTES + 1)
+    if len(data) > MAX_UPLOAD_BYTES:
+        return render_preview(request, error="That file is too big (max 2 MB).")
     name = file.filename or ""
     try:
         if name.lower().endswith(".json"):

@@ -50,7 +50,7 @@ async def plan_from_text(text: str, attempts: int = 2) -> PlanIn:
     ]
     error: Exception | None = None
     for _ in range(attempts):
-        response = await client.chat.completions.create(
+        response = await client.with_options(timeout=120).chat.completions.create(
             model=settings.llm_model, messages=messages, temperature=0
         )
         answer = response.choices[0].message.content or ""

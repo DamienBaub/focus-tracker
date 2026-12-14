@@ -95,3 +95,8 @@ def test_preview_word_file_uses_the_model(client, monkeypatch):
     monkeypatch.setattr(plan_ai, "plan_from_text", fake_plan_from_text)
     files = {"file": ("plan.md", b"# My plan\nWeek 1: basics", "text/markdown")}
     assert "Stage A" in client.post("/plan/preview", files=files).text
+
+
+def test_preview_rejects_huge_files(client):
+    files = {"file": ("plan.md", b"x" * 2_000_001, "text/markdown")}
+    assert "too big" in client.post("/plan/preview", files=files).text
