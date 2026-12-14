@@ -1,0 +1,10 @@
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+{% if plan_json %}
+<form hx-post="/plan/import" hx-target="#plan-preview">
+  <p class="muted">Check and edit the plan below, then save it. Saving replaces your current plan.</p>
+  <textarea name="plan_json" rows="16" class="code">{{ plan_json }}</textarea>
+  <button class="btn primary" type="submit">Save as my plan</button>
+</form>
+{% endif %}

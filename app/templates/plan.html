@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Plan · Focus Tracker{% endblock %}
+{% block content %}
+<header class="hero">
+  <h1>Your plan</h1>
+  <p>Upload a plan, or build one here. Stage progress is milestones done out of milestones total.</p>
+</header>
+
+<div class="grid">
+  <section class="card span-8" id="plan-editor">
+    {% include "partials/plan_editor.html" %}
+  </section>
+
+  <section class="card span-4 plan-side">
+    <h2>Import a plan</h2>
+    <p class="muted">A <code>.json</code> plan loads as it is. A Word, Markdown or text file is read by your local AI first. You check the result before anything is saved.</p>
+    <form hx-post="/plan/preview" hx-encoding="multipart/form-data" hx-target="#plan-preview"
+          hx-indicator="#reading">
+      <input type="file" name="file" accept=".json,.docx,.md,.txt" required>
+      <button class="btn small" type="submit">Read file</button>
+      <span id="reading" class="htmx-indicator muted">Reading...</span>
+    </form>
+    <div id="plan-preview"></div>
+    <hr>
+    <h2>Export or reset</h2>
+    <a class="btn small" href="/plan/export">Download plan as JSON</a>
+    <button class="btn small danger" hx-delete="/plan"
+            hx-confirm="Delete the whole plan, its stages and milestones?">Delete plan</button>
+  </section>
+</div>
+{% endblock %}

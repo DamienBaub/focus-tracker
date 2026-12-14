@@ -1,0 +1,44 @@
+<form class="plan-info" hx-post="/plan/info" hx-trigger="change" hx-target="#plan-editor">
+  <input name="title" value="{{ plan.title if plan else 'My learning plan' }}" class="title-input" required>
+  <textarea name="goal" rows="2" placeholder="Your goal, in a sentence or two">{{ plan.goal if plan else '' }}</textarea>
+</form>
+
+{% for phase in phases %}
+<div class="stage">
+  <form class="stage-head" hx-post="/plan/stages/{{ phase.id }}" hx-trigger="change" hx-target="#plan-editor">
+    <span class="muted">{{ loop.index }}.</span>
+    <input name="title" value="{{ phase.title }}" required>
+    <input name="start_date" type="date" value="{{ phase.start_date }}" required>
+    <input name="end_date" type="date" value="{{ phase.end_date }}" required>
+    <span class="muted">{{ phase.progress }}%</span>
+    <button type="button" class="icon" hx-delete="/plan/stages/{{ phase.id }}" hx-target="#plan-editor"
+            hx-confirm="Delete '{{ phase.title }}' and its milestones?">Delete</button>
+  </form>
+  <ul class="checklist">
+    {% for m in phase.milestones %}
+    <li>
+      <input type="checkbox" {{ 'checked' if m.done }}
+             hx-post="/plan/milestones/{{ m.id }}/toggle" hx-target="#plan-editor">
+      <form class="inline-edit" hx-post="/plan/milestones/{{ m.id }}" hx-trigger="change" hx-target="#plan-editor">
+        <input name="title" value="{{ m.title }}" class="{{ 'done' if m.done }}" required>
+      </form>
+      <button class="icon" hx-delete="/plan/milestones/{{ m.id }}" hx-target="#plan-editor" title="Delete">x</button>
+    </li>
+    {% endfor %}
+  </ul>
+  <form class="add-task" hx-post="/plan/stages/{{ phase.id }}/milestones" hx-target="#plan-editor">
+    <input name="title" placeholder="Add a milestone..." required>
+    <button class="btn small" type="submit">Add</button>
+  </form>
+</div>
+{% else %}
+<p class="muted">No stages yet. Import a plan, or add your first stage below.</p>
+{% endfor %}
+
+<h2>Add a stage</h2>
+<form class="add-stage" hx-post="/plan/stages" hx-target="#plan-editor">
+  <input name="title" placeholder="Stage name" required>
+  <input name="start_date" type="date" required>
+  <input name="end_date" type="date" required>
+  <button class="btn small" type="submit">Add stage</button>
+</form>
