@@ -20,6 +20,8 @@ Dashboard, focus timer, tasks, plan upload and a local AI assistant (in progress
 - Log mood, energy, water and walk (click again to clear)
 - Focus timer (25/5 or 50/10) that logs sessions, with undo
 - AI assistant panel that chats with my local model (Qwen via llama.cpp), with online/offline badge
+- Plan page: upload a plan (JSON, or Word/Markdown read by the local AI), check it before saving, then add, edit or delete stages and milestones
+- Export the plan as JSON as a backup
 
 ## Run it
 
