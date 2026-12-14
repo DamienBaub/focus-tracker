@@ -36,7 +36,7 @@ def session():
 @pytest.fixture
 def client(session):
     app.dependency_overrides[get_session] = lambda: session
-    yield TestClient(app)
+    yield TestClient(app, base_url="http://127.0.0.1")
     app.dependency_overrides.clear()
 
 
