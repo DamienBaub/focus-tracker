@@ -49,16 +49,17 @@ def get_phases(session: Session) -> list[Phase]:
     return list(session.exec(select(Phase).order_by(Phase.start_date, Phase.id)).all())
 
 
-def clear_plan(session: Session) -> None:
+def clear_plan(session: Session, commit: bool = True) -> None:
     session.exec(delete(Milestone))
     session.exec(delete(Phase))
     session.exec(delete(Plan))
-    session.commit()
+    if commit:
+        session.commit()
 
 
 def import_plan(session: Session, data: PlanIn) -> None:
-    """Replace the current plan with this one."""
-    clear_plan(session)
+    """Replace the current plan with this one, all or nothing (one commit at the end)."""
+    clear_plan(session, commit=False)
     session.add(Plan(title=data.title, goal=data.goal))
     for stage in data.stages:
         phase = Phase(title=stage.title, start_date=stage.start_date, end_date=stage.end_date)

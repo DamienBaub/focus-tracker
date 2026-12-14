@@ -6,7 +6,7 @@ from sqlmodel import select
 
 from app.models import Milestone, Phase, Plan
 from app.services import plan_ai
-from app.services.plan_io import PlanIn, export_plan
+from app.services.plan_io import PlanIn, export_plan, import_plan
 from tests.conftest import EXAMPLE_PLAN
 
 
@@ -100,3 +100,15 @@ def test_preview_word_file_uses_the_model(client, monkeypatch):
 def test_preview_rejects_huge_files(client):
     files = {"file": ("plan.md", b"x" * 2_000_001, "text/markdown")}
     assert "too big" in client.post("/plan/preview", files=files).text
+
+
+def test_failed_import_keeps_the_old_plan(session, with_plan, monkeypatch):
+    def broken_add(obj):
+        raise RuntimeError("crash while saving the new plan")
+
+    monkeypatch.setattr(session, "add", broken_add)
+    with pytest.raises(RuntimeError):
+        import_plan(session, PlanIn.model_validate({**EXAMPLE_PLAN, "title": "New"}))
+    monkeypatch.undo()
+    session.rollback()
+    assert session.exec(select(Plan)).one().title == "Test plan"
