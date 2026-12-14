@@ -22,6 +22,7 @@ Dashboard, focus timer, tasks, plan upload and a local AI assistant (in progress
 - AI assistant panel that chats with my local model (Qwen via llama.cpp), with online/offline badge
 - Plan page: upload a plan (JSON, or Word/Markdown read by the local AI), check it before saving, then add, edit or delete stages and milestones
 - Export the plan as JSON as a backup
+- Each feature has its own page (Focus Timer, Learning Today, Plan, Wellbeing, AI Assistant); the Dashboard is the overview
 
 ## Run it
 
@@ -36,5 +37,5 @@ Open http://127.0.0.1:8000
 ## Build log
 
 - **12 Dec 2026**: set up Fedora tools (uv, git, gh, VS Code)
-- **13 Dec 2026**: project skeleton, settings, `/health` endpoint
-- **13 Dec 2026**: project skeleton, settings, `/health` endpoint, database and plan format
+- **13 Dec 2026**: skeleton, database, plan format, stats, tests, CI, dashboard, tasks, wellbeing, focus timer, local AI chat
+- **14 Dec 2026**: Plan page (AI import, preview, edit, export), one page per feature
